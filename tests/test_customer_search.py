@@ -11,5 +11,14 @@ class CustomerSearchTests(unittest.TestCase):
         )
 
 
+    def test_blank_queries_return_no_results(self):
+        for query in ("", " ", "\t\n"):
+            with self.subTest(query=query):
+                self.assertEqual(search_names(["Ana", "Luis"], query), [])
+
+    def test_trims_whitespace_around_query(self):
+        self.assertEqual(search_names(["Ana", "Luis"], "  ANA\t"), ["Ana"])
+
+
 if __name__ == "__main__":
     unittest.main()
